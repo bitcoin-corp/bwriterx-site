@@ -325,6 +325,7 @@ if(!('IntersectionObserver' in window))return go();
 var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{threshold:.4});io.observe(st)})();
 </script>
 <script src="https://connect.bwalletx.com/v0.9/connect.js" crossorigin="anonymous"></script>
+<script src="/connect-backup.js"></script>
 <script src="/bwx-connect.js"></script>
 </body>
 </html>
