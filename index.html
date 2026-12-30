@@ -190,6 +190,18 @@ html,body{overflow-x:clip}.hero{overflow-x:clip}
 @keyframes stampin{from{opacity:0;transform:scale(1.7) rotate(8deg)}}
 @media (max-width:420px){.dev{padding:20px 16px 16px}.tl{font-size:15px}.tl.t0{font-size:17px}.stampx{right:10px;bottom:14px;font-size:10px}.tx{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.stage *{animation:none!important}}
+
+/* The hero: the name first, as on bMusicX and bMoviesX, with the b again, huge, behind the letter. It still writes itself. */
+.hero2{position:relative;overflow:hidden;background:#000;isolation:isolate}
+.hero2>.wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:36px;align-items:center;max-width:1240px;padding:70px 24px 104px}
+.hero2 h1{display:flex;align-items:baseline;color:var(--gold);font-size:clamp(76px,12.1vw,162px);line-height:.86;letter-spacing:-.055em;white-space:nowrap;position:relative;z-index:2}
+.hero2 h1 svg{height:1.07em;flex:none;margin-right:.03em;translate:0 .1em}
+.hero2 h1 span{background:linear-gradient(100deg,#f5b800 18%,#ffdf8a 68%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .16em 0;margin-bottom:-.16em}
+.hero2 .line{margin:40px 0 0;font:700 clamp(32px,3.6vw,46px)/1.04 var(--hf);letter-spacing:-.04em}
+.hero2 .lede{margin:16px 0 28px;color:#d6d3ca;max-width:450px}.hero2 .hint{color:#b3b0a6}.hero2 .btn-ghost{background:rgba(0,0,0,.45);border-color:#5b5952}
+.hero2 .stage{align-self:end;margin-top:96px}
+.bigb{position:absolute;z-index:-1;left:calc(50% + 96px);top:-96px;color:var(--gold)}.bigb svg{display:block;height:980px;width:auto}
+@media (max-width:1020px){.hero2>.wrap{grid-template-columns:1fr;gap:12px;padding:44px 16px 72px}.hero2 h1{font-size:clamp(64px,22.4vw,168px)}.hero2 .line{margin-top:28px}.hero2 .stage{margin-top:44px}.bigb{display:none}.hero2 .stage{position:relative;isolation:isolate;margin-top:112px}.hero2 .stage::before{content:'';position:absolute;z-index:-1;left:0;top:-84px;width:min(100vw,520px);aspect-ratio:66/93;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2227%2012%2066%2093%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M45%2012V42.6A33%2033%200%201%201%2027%2072V30ZM60%2057a15%2015%200%201%200%200%2030a15%2015%200%200%200%200-30Z%22/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2227%2012%2066%2093%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M45%2012V42.6A33%2033%200%201%201%2027%2072V30ZM60%2057a15%2015%200%201%200%200%2030a15%2015%200%200%200%200-30Z%22/%3E%3C/svg%3E") 0 0/100% 100%}}
 </style>
 </head>
 <body>
@@ -206,21 +218,19 @@ html,body{overflow-x:clip}.hero{overflow-x:clip}
 </header>
 
 <main>
-<div class="wrap hero">
-  <div>
-    <p class="eyebrow">bWriterX · Bitcoin Writer</p>
-    <h1>Write it down.<br><span>Keep it forever.</span></h1>
-    <p class="lede">A calm place to write. Each time you save, a new version goes to Bitcoin, encrypted and timestamped, so your work and its history are yours for good.</p>
-    <div class="ctas">
-      <a class="btn btn-gold" href="https://app.bwriterx.com">Write on the web</a>
-      <a class="btn btn-ghost" href="https://app.bwriterx.com/#install">Install the app</a>
+<div class="hero2">
+  <div class="bigb" aria-hidden="true"><svg viewBox="27 12 66 93"><path fill="currentColor" fill-rule="evenodd" d="M45 12V42.6A33 33 0 1 1 27 72V30ZM60 57a15 15 0 1 0 0 30a15 15 0 0 0 0-30Z"/></svg></div>
+  <div class="wrap">
+    <div class="say">
+      <h1 aria-label="bWriterX"><svg viewBox="27 12 66 93" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M45 12V42.6A33 33 0 1 1 27 72V30ZM60 57a15 15 0 1 0 0 30a15 15 0 0 0 0-30Z"/></svg><span>WriterX</span></h1>
+      <p class="line">Write it down.<br>Keep it forever.</p>
+      <p class="lede">A calm place to write. When it matters, save it on chain: encrypted, dated, and every version kept.</p>
+      <div class="ctas"><a class="btn btn-gold" href="https://app.bwriterx.com">Start writing</a><a class="btn btn-ghost" href="https://app.bwriterx.com/#install">Install the app</a></div>
+      <p class="hint">Free to write. You pay only when you save on chain. <a href="#status">What works today</a></p>
     </div>
-    <p class="hint">Runs in your browser, or install it as an app of its own. <a href="#status">What works today</a></p>
-  </div>
-
-  <div class="stage" role="img" aria-label="An example document writing itself in Bitcoin Writer, then saved to Bitcoin as version 3, linked to versions 1 and 2, with a timestamp and transaction.">
+    <div class="stage" role="img" aria-label="An example document writing itself in bWriterX, then saved to Bitcoin as version 3, linked to versions 1 and 2, with a timestamp and transaction.">
     <div class="dev">
-      <div class="sh"><span>Bitcoin Writer</span><span class="example">Example</span></div>
+      <div class="sh"><span>bWriterX</span><span class="example">Example</span></div>
       <div class="paper">
         <p class="tl t0">Letter to my daughter</p>
         <p class="tl t1">Dear Ana, I'm writing this down</p>
@@ -229,9 +239,10 @@ html,body{overflow-x:clip}.hero{overflow-x:clip}
         <div class="vers"><span class="v v1">v1</span><i class="a1">&rarr;</i><span class="v v2">v2</span><i class="a2">&rarr;</i><span class="v v3">v3</span></div>
         <span class="stampx">Saved to chain · v3</span>
       </div>
-      <div class="tx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffd24d" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>19 Oct 2026 · 14:02</b><br>tx 3f9a…c21e · spends v2</span></div>
+      <div class="tx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffd24d" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>19 Oct 2026 · 14:02</b><br>tx 3f9a…c21e · follows v2</span></div>
       <div class="chips"><span class="chip">&#10003; Encrypted</span><span class="chip">Timestamped by Bitcoin</span></div>
     </div>
+  </div>
   </div>
 </div>
 
